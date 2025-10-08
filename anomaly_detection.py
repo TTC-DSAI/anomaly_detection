@@ -63,8 +63,11 @@ def eval_model(args):
     print(f"* evaluation data loaded from {data_path}")
 
     # 学習済みモデルの読み込み
-    # ここを実装する
+    model_path = os.path.abspath(args.model)
+    with open(model_path, "rb") as f:
+        clf = pickle.load(f)
     print(f"* trained model loaded from {model_path}")
+    print("my name")
 
     # 評価の実行
     df["class"] = clf.predict(df)
@@ -73,7 +76,10 @@ def eval_model(args):
     # 評価結果の保存
     out_path = _create_folder(args.out)
     png_path = os.path.join(out_path, "histogram.png")
-    # ここを実装する
+    plt.figure()
+    sns.histplot(clf.decision_scores_, bins=50, kde=True)
+    plt.savefig(png_path)
+    plt.close()
     print(f"* result save to {out_path}")
 
     return
